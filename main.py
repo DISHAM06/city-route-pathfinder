@@ -16,6 +16,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+
+#  Added this comment for testing
+
 @app.on_event("startup")
 async def startup():
     await init_db()
