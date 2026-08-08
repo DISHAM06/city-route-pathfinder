@@ -27,4 +27,7 @@ app.include_router(analytics_router, prefix="/api/analytics", tags=["analytics"]
 
 @app.get("/")
 async def root():
-    return {"message": "City Route Pathfinder API is running"}
+    return {
+    "message": "City Route Pathfinder API is running successfully",
+    "status": "online"
+}

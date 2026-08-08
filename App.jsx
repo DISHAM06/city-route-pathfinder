@@ -29,7 +29,10 @@ export default function App() {
       setConnections(c.data)
       setAnalytics(a.data)
     } catch (e) {
-      addToast('Failed to fetch data — is the backend running?', 'error')
+      addToast(
+  'Unable to connect to the backend. Please ensure the server is running and try again.',
+  'error'
+)
     } finally {
       setLoading(false)
     }
@@ -53,8 +56,8 @@ export default function App() {
             </svg>
           </div>
           <div>
-            <h1 className="app-title">Route Pathfinder</h1>
-            <p className="app-subtitle">Dijkstra's Algorithm · FastAPI · MongoDB</p>
+            <h1 className="app-title">City Route Pathfinder</h1>
+           <p className="app-subtitle">Find the shortest and most cost-effective routes using Dijkstra's Algorithm</p>
           </div>
         </div>
         <div className="header-stats">
@@ -63,6 +66,19 @@ export default function App() {
           <Stat label="Avg Cost" value={analytics ? `₹${analytics.avg_cost_inr}` : '—'} color="var(--accent-3)" />
         </div>
       </header>
+      
+      <div
+       style={{
+    padding: "12px",
+    margin: "15px 0",
+    borderRadius: "8px",
+    background: "#eef6ff",
+    textAlign: "center",
+    fontWeight: "500",
+  }}
+>
+  🚀 Welcome! Select a tab to manage stations, connections, or find the best route.
+</div>
 
       {/* Nav */}
       <nav className="app-nav">
@@ -82,7 +98,12 @@ export default function App() {
         {loading ? (
           <div className="loading-screen">
             <div className="spinner" style={{ width: 32, height: 32 }} />
-            <p>Connecting to backend…</p>
+            <div style={{ textAlign: "center" }}>
+  <p>Connecting to backend...</p>
+  <small style={{ color: "#666" }}>
+    Loading stations, connections and analytics...
+  </small>
+</div>
           </div>
         ) : (
           <>
